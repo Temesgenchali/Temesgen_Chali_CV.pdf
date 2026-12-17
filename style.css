@@ -1,213 +1,30 @@
-----Layo
-/* Reset & Base Variables */
-:root {
-    --primary: #2563eb;
-    --dark: #0f172a;
-    --light: #f8fafc;
-    --text: #334155;
-    --border: #e2e8f0;
+/* Gradient Heading Text */
+.gradient-text {
+  background: linear-gradient(90deg, #0284c7, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+.dark .gradient-text {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-html {
-    scroll-behavior: smooth;
+/* Reusable Glass / Card Surface */
+.card-surface {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-body {
-    color: var(--text);
-    line-height: 1.6;
+.dark .card-surface {
+  background-color: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.15);
 }
 
-/* Navigation */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 5%;
-    background: #ffffff;
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-weight: 700;
-    font-size: 1.25rem;
-    color: var(--dark);
-}
-
-.nav-links {
-    display: flex;
-    list-style: none;
-    gap: 1.5rem;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: var(--text);
-    font-weight: 500;
-}
-
-.nav-links a:hover {
-    color: var(--primary);
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-}
-
-/* Hero */
-.hero {
-    text-align: center;
-    padding: 5rem 5%;
-    background: var(--dark);
-    color: #ffffff;
-}
-
-.hero h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-}
-
-.highlight {
-    color: #60a5fa;
-}
-
-.hero p {
-    max-width: 600px;
-    margin: 0 auto 2rem;
-    color: #cbd5e1;
-}
-
-.hero-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-}
-
-/* Buttons */
-.btn {
-    padding: 0.75rem 1.5rem;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-    display: inline-block;
-}
-
-.btn.primary {
-    background: var(--primary);
-    color: #ffffff;
-}
-
-.btn.secondary {
-    background: transparent;
-    color: #ffffff;
-    border: 1px solid #ffffff;
-}
-
-/* Sections & Grids */
-.section {
-    padding: 4rem 5%;
-    max-width: 1000px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.bg-light {
-    background: var(--light);
-    max-width: 100%;
-}
-
-.section h2 {
-    font-size: 2rem;
-    color: var(--dark);
-    margin-bottom: 1.5rem;
-}
-
-.skills-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.skill-tag {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-weight: 500;
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    text-align: left;
-}
-
-.project-card {
-    background: #ffffff;
-    border: 1px solid var(--border);
-    padding: 1.5rem;
-    border-radius: 8px;
-}
-
-.project-card h3 {
-    color: var(--dark);
-    margin-bottom: 0.5rem;
-}
-
-.project-links {
-    margin-top: 1rem;
-    display: flex;
-    gap: 1rem;
-}
-
-.project-links a {
-    color: var(--primary);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-footer {
-    text-align: center;
-    padding: 2rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.9rem;
-}
-
-/* Mobile Responsive */
-@media (max-width: 600px) {
-    .menu-toggle {
-        display: block;
-    }
-    .nav-links {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 60px;
-        left: 0;
-        width: 100%;
-        background: #ffffff;
-        padding: 1rem 5%;
-        border-bottom: 1px solid var(--border);
-    }
-    .nav-links.active {
-        display: flex;
-    }
+/* Subtle Hover Lift for Cards */
+.card-surface:hover {
+  transform: translateY(-2px);
 }
