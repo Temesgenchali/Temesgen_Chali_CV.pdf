@@ -14,6 +14,13 @@
             to { opacity: 1; transform: translateY(0); }
         }
         
+        @media (max-width: 768px) {
+  .contact-container,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
         .animate-fadeIn {
             animation: fadeIn 1s ease-out forwards;
         }
